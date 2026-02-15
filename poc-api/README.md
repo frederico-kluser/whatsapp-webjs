@@ -1,6 +1,243 @@
 # WhatsApp API POC
 
-API Node.js simplificada para integração WhatsApp + n8n.
+API Node.js simplificada para integração WhatsApp + n8n usando whatsapp-web.js.
+
+## Fase Atual e O Que Falta
+
+**Fase: POC funcional (v0.1.0)** — sessão única, sem persistência, sem segurança.
+
+**Implementado:**
+- [x] Conexão automática ao WhatsApp no startup (QR no terminal)
+- [x] Envio de texto, áudio (MP3 com simulação de gravação), imagem e arquivo
+- [x] Recebimento de mensagens com download automático de mídia em base64
+- [x] 3 tipos de evento: `message`, `message_own`, `message_reply`
+- [x] Detecção automática de replies com `quotedMessageId`
+- [x] Retorno de `messageId` para rastreamento
+- [x] Validação de tamanho (16MB imagens, 100MB documentos)
+
+**Falta:**
+- [ ] Multi-sessão (múltiplas contas)
+- [ ] Persistência de webhooks (atualmente em memória)
+- [ ] HMAC-SHA256 para segurança dos webhooks
+- [ ] Retry logic para webhooks falhados
+- [ ] Envio de vídeo, localização, contato
+- [ ] Suporte a grupos
+- [ ] Docker
+
+---
+
+## Quick Start
+
+```bash
+npm install
+npm start
+```
+
+O servidor inicia na porta 3000, conecta ao WhatsApp automaticamente e exibe o QR Code no terminal. Escaneie com WhatsApp.
+
+Verificar status:
+```bash
+curl http://localhost:3000/session/status
+# Aguarde até "status": "connected"
+```
+
+---
+
+## Endpoints
+
+### Health Check
+```bash
+GET /health
+# → {"status":"ok","timestamp":"..."}
+```
+
+### Status do WhatsApp
+```bash
+GET /session/status
+# → {"status":"connected","phoneNumber":"5511999999999"}
+```
+
+Status possíveis: `initializing`, `qr_code`, `connected`, `auth_failure`, `disconnected`
+
+### Enviar Texto
+```bash
+POST /session/send
+Content-Type: application/json
+
+{"to": "5511999999999", "text": "Olá!"}
+```
+
+Resposta:
+```json
+{
+  "success": true,
+  "message": {
+    "messageId": "true_5511999999999@c.us_ABC123",
+    "to": "5511999999999@c.us",
+    "toNumber": "5511999999999",
+    "body": "Olá!",
+    "timestamp": 1728645000,
+    "ack": 1
+  }
+}
+```
+
+### Enviar Áudio (MP3 como voz)
+```bash
+POST /session/send-audio
+Content-Type: application/json
+
+{"to": "5511999999999", "audio": "BASE64_DO_AUDIO_MP3"}
+```
+
+Calcula duração automaticamente, simula "gravando..." proporcional à duração, envia como mensagem de voz.
+
+### Enviar Imagem
+```bash
+POST /session/send-image
+Content-Type: application/json
+
+{
+  "to": "5511999999999",
+  "image": "BASE64_DA_IMAGEM",
+  "mimeType": "image/jpeg",
+  "caption": "Legenda opcional"
+}
+```
+
+Limite: 16MB. Formatos: JPEG, PNG, WebP, GIF.
+
+### Enviar Arquivo/Documento
+```bash
+POST /session/send-file
+Content-Type: application/json
+
+{
+  "to": "5511999999999",
+  "file": "BASE64_DO_ARQUIVO",
+  "mimeType": "application/pdf",
+  "filename": "documento.pdf",
+  "caption": "Legenda opcional"
+}
+```
+
+Limite: 100MB. Formatos: PDF, ZIP, RAR, Office, TXT, MP3, MP4, etc.
+
+### Registrar Webhook
+```bash
+POST /webhooks/register
+Content-Type: application/json
+
+{"url": "https://seu-n8n.com/webhook/whatsapp", "events": ["message"]}
+```
+
+Eventos disponíveis: `message`, `message_own`, `message_reply`
+
+### Listar Webhooks
+```bash
+GET /webhooks
+```
+
+### Deletar Webhook
+```bash
+DELETE /webhooks/:webhookId
+```
+
+---
+
+## Payloads de Webhook
+
+### Mensagem recebida (`message`)
+```json
+{
+  "event": "message",
+  "timestamp": 1728645000000,
+  "data": {
+    "id": "true_5511999999999@c.us_ABC123",
+    "from": "5511999999999@c.us",
+    "fromNumber": "5511999999999",
+    "body": "Olá!",
+    "timestamp": 1728645000,
+    "hasMedia": false
+  }
+}
+```
+
+### Com mídia (áudio, imagem, vídeo, documento)
+```json
+{
+  "event": "message",
+  "data": {
+    "hasMedia": true,
+    "files": [
+      {
+        "mimetype": "audio/ogg; codecs=opus",
+        "data": "BASE64...",
+        "filename": null
+      }
+    ]
+  }
+}
+```
+
+### Mensagem própria (`message_own`)
+```json
+{
+  "event": "message_own",
+  "data": {
+    "fromNumber": "5511999999999",
+    "body": "Mensagem enviada por mim"
+  }
+}
+```
+
+### Reply (`message_reply`)
+```json
+{
+  "event": "message_reply",
+  "data": {
+    "body": "Resposta",
+    "fromNumber": "5511999999999",
+    "isReply": true,
+    "quotedMessageId": "true_5511999999999@c.us_ORIGINAL123",
+    "quotedMessage": {
+      "id": "true_5511999999999@c.us_ORIGINAL123",
+      "body": "Mensagem original",
+      "from": "5511888888888@c.us"
+    }
+  }
+}
+```
+
+---
+
+## Testes
+
+```bash
+npm test              # Teste básico (edite test-api.js linha 65 com seu número)
+npm run test:new      # Teste messageId, message_own, message_reply
+```
+
+---
+
+## Troubleshooting
+
+**API não inicia:** `node --version` deve ser v18+
+
+**QR Code não aparece:** `rm -rf .wwebjs_auth .wwebjs_cache && npm start`
+
+**Mensagem não envia:** verifique `curl http://localhost:3000/session/status` → deve ser `connected`
+
+---
+
+## Requisitos
+
+- Node.js v18+
+- ~512MB RAM (Chrome/Puppeteer)
+
+## Licença
+
+MIT
 
 ## 🎯 Características
 
