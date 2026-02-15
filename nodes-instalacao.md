@@ -6,7 +6,7 @@ Instruções completas para instalar e usar os nodes customizados do WhatsApp no
 
 Os nodes estão em:
 ```
-/Volumes/Extension/Projects/n8n/monorepo/api/whatsapp-webjs/n8n-nodes-whatsapp-poc/
+/Volumes/Extension/Projects/whatsapp-webjs/n8n-nodes-whatsapp-poc/
 ```
 
 ## 🚀 Instalação Rápida (Método Recomendado)
@@ -14,7 +14,7 @@ Os nodes estão em:
 ### Passo 1: Executar script de instalação
 
 ```bash
-cd /Volumes/Extension/Projects/n8n/monorepo/api/whatsapp-webjs/n8n-nodes-whatsapp-poc
+cd /Volumes/Extension/Projects/whatsapp-webjs/n8n-nodes-whatsapp-poc
 ./install.sh
 ```
 
@@ -240,7 +240,7 @@ WhatsApp POC
 Quando fizer alterações no código dos nodes:
 
 ```bash
-cd /Volumes/Extension/Projects/n8n/monorepo/api/whatsapp-webjs/n8n-nodes-whatsapp-poc
+cd /Volumes/Extension/Projects/whatsapp-webjs/n8n-nodes-whatsapp-poc
 
 # Rebuild
 npm run build
@@ -257,7 +257,7 @@ n8n start
 ## 🗑️ Desinstalar Nodes
 
 ```bash
-cd /Volumes/Extension/Projects/n8n/monorepo/api/whatsapp-webjs/n8n-nodes-whatsapp-poc
+cd /Volumes/Extension/Projects/whatsapp-webjs/n8n-nodes-whatsapp-poc
 ./uninstall.sh
 
 # Reiniciar n8n
@@ -273,7 +273,7 @@ n8n start
 
 **Verificar build:**
 ```bash
-cd /Volumes/Extension/Projects/n8n/monorepo/api/whatsapp-webjs/n8n-nodes-whatsapp-poc
+cd /Volumes/Extension/Projects/whatsapp-webjs/n8n-nodes-whatsapp-poc
 ls dist/
 # Deve ter: credentials/ e nodes/
 ```
@@ -293,7 +293,7 @@ pkill -f n8n && n8n start
 
 **Solução:**
 ```bash
-cd /Volumes/Extension/Projects/n8n/monorepo/api/whatsapp-webjs/n8n-nodes-whatsapp-poc
+cd /Volumes/Extension/Projects/whatsapp-webjs/n8n-nodes-whatsapp-poc
 npm run build
 pkill -f n8n && n8n start
 ```
@@ -307,7 +307,7 @@ curl http://localhost:3000/health
 
 **Iniciar API se necessário:**
 ```bash
-cd /Volumes/Extension/Projects/n8n/monorepo/api/whatsapp-webjs/poc-api
+cd /Volumes/Extension/Projects/whatsapp-webjs/poc-api
 npm start
 ```
 
@@ -325,7 +325,7 @@ npm start
 
 **Rebuild com gulp:**
 ```bash
-cd /Volumes/Extension/Projects/n8n/monorepo/api/whatsapp-webjs/n8n-nodes-whatsapp-poc
+cd /Volumes/Extension/Projects/whatsapp-webjs/n8n-nodes-whatsapp-poc
 npx gulp build:icons
 npm run build
 pkill -f n8n && n8n start
@@ -404,7 +404,7 @@ n8n-nodes-whatsapp-poc/
 
 ```bash
 # Instalar
-cd /Volumes/Extension/Projects/n8n/monorepo/api/whatsapp-webjs/n8n-nodes-whatsapp-poc
+cd /Volumes/Extension/Projects/whatsapp-webjs/n8n-nodes-whatsapp-poc
 ./install.sh
 pkill -f n8n && n8n start
 

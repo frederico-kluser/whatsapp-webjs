@@ -13,7 +13,7 @@ Este é o método mais prático para desenvolvimento, permitindo atualizações 
 ### 1.1 Navegar até a pasta do node
 
 ```bash
-cd /Volumes/Extension/Projects/n8n/monorepo/api/whatsapp-webjs/n8n-nodes-whatsapp-poc
+cd /Volumes/Extension/Projects/whatsapp-webjs/n8n-nodes-whatsapp-poc
 ```
 
 ### 1.2 Instalar dependências
@@ -70,7 +70,7 @@ npm link
 ```
 added 1 package, and audited 16 packages in 500ms
 
-/usr/local/lib/node_modules/n8n-nodes-whatsapp-poc -> /Volumes/Extension/Projects/n8n/monorepo/api/whatsapp-webjs/n8n-nodes-whatsapp-poc
+/usr/local/lib/node_modules/n8n-nodes-whatsapp-poc -> /Volumes/Extension/Projects/whatsapp-webjs/n8n-nodes-whatsapp-poc
 ```
 
 Isso cria um link simbólico global que aponta para esta pasta.
@@ -100,7 +100,7 @@ npm link n8n-nodes-whatsapp-poc
 
 **Saída esperada:**
 ```
-/Users/seu-usuario/.n8n/custom/node_modules/n8n-nodes-whatsapp-poc -> /usr/local/lib/node_modules/n8n-nodes-whatsapp-poc -> /Volumes/Extension/Projects/n8n/monorepo/api/whatsapp-webjs/n8n-nodes-whatsapp-poc
+/Users/seu-usuario/.n8n/custom/node_modules/n8n-nodes-whatsapp-poc -> /usr/local/lib/node_modules/n8n-nodes-whatsapp-poc -> /Volumes/Extension/Projects/whatsapp-webjs/n8n-nodes-whatsapp-poc
 ```
 
 ### 3.3 Verificar instalação
@@ -217,7 +217,7 @@ Sempre que modificar o código:
 
 ```bash
 # 1. Na pasta do node
-cd /Volumes/Extension/Projects/n8n/monorepo/api/whatsapp-webjs/n8n-nodes-whatsapp-poc
+cd /Volumes/Extension/Projects/whatsapp-webjs/n8n-nodes-whatsapp-poc
 
 # 2. Rebuild
 npm run build
@@ -237,7 +237,7 @@ n8n start
 
 **Verificação 1 - Build completo:**
 ```bash
-cd /Volumes/Extension/Projects/n8n/monorepo/api/whatsapp-webjs/n8n-nodes-whatsapp-poc
+cd /Volumes/Extension/Projects/whatsapp-webjs/n8n-nodes-whatsapp-poc
 ls dist/credentials/
 ls dist/nodes/WhatsAppPoc/
 ls dist/nodes/WhatsAppPocTrigger/
@@ -376,7 +376,7 @@ n8n start
 
 ```bash
 # 1. Build
-cd /Volumes/Extension/Projects/n8n/monorepo/api/whatsapp-webjs/n8n-nodes-whatsapp-poc
+cd /Volumes/Extension/Projects/whatsapp-webjs/n8n-nodes-whatsapp-poc
 npm install
 npm run build
 
@@ -410,7 +410,7 @@ Os scripts `rebuild.sh` agora **automaticamente verificam e mantêm** os links d
 
 ```bash
 # Fazer rebuild do WhatsApp (mantém NutJS automaticamente)
-cd /Volumes/Extension/Projects/n8n/monorepo/api/whatsapp-webjs/n8n-nodes-whatsapp-poc
+cd /Volumes/Extension/Projects/whatsapp-webjs/n8n-nodes-whatsapp-poc
 ./rebuild.sh
 ```
 
@@ -444,8 +444,8 @@ ls -la ~/.n8n/custom/node_modules/
 ```
 
 Deve mostrar links simbólicos para:
-- `n8n-nodes-whatsapp-poc` → `/Volumes/Extension/Projects/n8n/monorepo/api/whatsapp-webjs/n8n-nodes-whatsapp-poc`
-- `n8n-nodes-nutsjs` → `/Volumes/Extension/Projects/n8n/monorepo/api/nutsjs-desktop-automation/n8n-nodes-nutsjs`
+- `n8n-nodes-whatsapp-poc` → `/Volumes/Extension/Projects/whatsapp-webjs/n8n-nodes-whatsapp-poc`
+- `n8n-nodes-nutsjs` → `/Volumes/Extension/Projects/nutsjs-desktop-automation/n8n-nodes-nutsjs`
 
 ### Reinstalar Manualmente (Se Necessário)
 
@@ -453,11 +453,11 @@ Se um módulo sumiu, recrie o link manualmente:
 
 ```bash
 # Link do WhatsApp
-ln -s /Volumes/Extension/Projects/n8n/monorepo/api/whatsapp-webjs/n8n-nodes-whatsapp-poc \
+ln -s /Volumes/Extension/Projects/whatsapp-webjs/n8n-nodes-whatsapp-poc \
       ~/.n8n/custom/node_modules/n8n-nodes-whatsapp-poc
 
 # Link do NutJS
-ln -s /Volumes/Extension/Projects/n8n/monorepo/api/nutsjs-desktop-automation/n8n-nodes-nutsjs \
+ln -s /Volumes/Extension/Projects/nutsjs-desktop-automation/n8n-nodes-nutsjs \
       ~/.n8n/custom/node_modules/n8n-nodes-nutsjs
 
 # Atualizar package.json

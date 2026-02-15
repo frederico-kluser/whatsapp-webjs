@@ -5,7 +5,7 @@ Instalação rápida dos nodes WhatsApp POC no n8n local.
 ## ⚡ Instalação Automática
 
 ```bash
-cd /Volumes/Extension/Projects/n8n/monorepo/api/whatsapp-webjs/n8n-nodes-whatsapp-poc
+cd /Volumes/Extension/Projects/whatsapp-webjs/n8n-nodes-whatsapp-poc
 ./install.sh
 ```
 

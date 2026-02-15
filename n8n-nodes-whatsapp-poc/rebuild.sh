@@ -44,9 +44,9 @@ echo -e "${GREEN}✅ Link global atualizado${NC}\n"
 # Passo 3: Garantir que os links existem (WhatsApp + NutJS + Whisper + Anthropic)
 echo -e "${YELLOW}[3/3] Verificando links de todos os módulos...${NC}"
 WHATSAPP_DIR=$(cd "$(dirname "$0")"; pwd)
-NUTJS_DIR="/Volumes/Extension/Projects/n8n/monorepo/api/nutsjs-desktop-automation/n8n-nodes-nutsjs"
-WHISPER_DIR="/Volumes/Extension/Projects/n8n/monorepo/api/openai-whisper/n8n-nodes-openai-whisper"
-ANTHROPIC_DIR="/Volumes/Extension/Projects/n8n/monorepo/api/anthropic-computer-use/n8n-nodes-anthropic-computer-use"
+NUTJS_DIR="/Volumes/Extension/Projects/nutsjs-desktop-automation/n8n-nodes-nutsjs"
+WHISPER_DIR="/Volumes/Extension/Projects/openai-whisper/n8n-nodes-openai-whisper"
+ANTHROPIC_DIR="/Volumes/Extension/Projects/anthropic-computer-use/n8n-nodes-anthropic-computer-use"
 N8N_CUSTOM_DIR="$HOME/.n8n/custom"
 
 # Criar pasta custom se não existir
